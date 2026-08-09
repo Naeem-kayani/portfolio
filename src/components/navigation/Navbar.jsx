@@ -14,12 +14,9 @@ const navLinks = [
 
 const Logo = () => (
   <a href="#hero" className="flex items-center gap-2.5 no-underline group">
-    <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
-      <rect width="32" height="32" rx="8" fill="var(--surface)" stroke="var(--border)" strokeWidth="1"/>
-      <path d="M9 11L5 16L9 21"  stroke="var(--accent)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
-      <path d="M23 11L27 16L23 21" stroke="var(--accent)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
-      <path d="M13 20L19 12" stroke="var(--accent-green,#22c55e)" strokeWidth="1.8" strokeLinecap="round"/>
-    </svg>
+    <div className="relative w-9 h-9 rounded-full overflow-hidden border-[1.5px] border-[var(--accent)] shadow-[0_0_12px_rgba(var(--accent-rgb),0.3)] transition-transform duration-300 group-hover:scale-105">
+      <img src="/logo.png" alt="Naeem Logo" className="w-full h-full object-cover" />
+    </div>
     <span className="font-mono text-sm font-semibold">
       <span style={{ color: 'var(--accent)' }}>naeem</span>
       <span style={{ color: 'var(--text-muted)' }}>.</span>
