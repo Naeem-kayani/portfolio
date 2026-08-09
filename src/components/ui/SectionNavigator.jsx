@@ -11,81 +11,59 @@ const sections = [
 ];
 
 const SectionNavigator = () => {
-  const [active, setActive] = useState('hero');
-  const [scrollProgress, setScrollProgress] = useState(0);
+  const [active,          setActive]          = useState('hero');
+  const [scrollProgress,  setScrollProgress]  = useState(0);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach(e => {
-          if (e.isIntersecting) setActive(e.target.id);
-        });
-      },
+      entries => { entries.forEach(e => { if (e.isIntersecting) setActive(e.target.id); }); },
       { threshold: 0.3 }
     );
-
-    sections.forEach(s => {
-      const el = document.getElementById(s.id);
-      if (el) observer.observe(el);
-    });
+    sections.forEach(s => { const el = document.getElementById(s.id); if (el) observer.observe(el); });
 
     const onScroll = () => {
-      const scrollMax = Math.max(document.body.scrollHeight - window.innerHeight, 1);
-      setScrollProgress(window.scrollY / scrollMax);
+      const max = Math.max(document.body.scrollHeight - window.innerHeight, 1);
+      setScrollProgress(window.scrollY / max);
     };
     window.addEventListener('scroll', onScroll);
-
-    return () => {
-      observer.disconnect();
-      window.removeEventListener('scroll', onScroll);
-    };
+    return () => { observer.disconnect(); window.removeEventListener('scroll', onScroll); };
   }, []);
 
   return (
     <>
-      {/* Scroll Progress Line */}
-      <div className="fixed top-0 left-0 right-0 h-[2px] z-[60] pointer-events-none">
-        <div
-          className="h-full transition-all duration-100"
+      {/* Scroll progress bar — top of page */}
+      <div className="fixed top-0 left-0 right-0 h-[2px] z-[60] pointer-events-none"
+        style={{ background: 'var(--surface)' }}>
+        <div className="h-full transition-all duration-100"
           style={{
             width: `${scrollProgress * 100}%`,
-            background: 'linear-gradient(to right, #58a6ff, #d2a8ff)',
-            boxShadow: '0 0 8px rgba(88,166,255,0.6)',
-          }}
-        />
+            background: 'linear-gradient(to right, var(--accent), #38bdf8)',
+            boxShadow: '0 0 8px rgba(34,211,238,0.6)',
+          }} />
       </div>
 
-      {/* Section Navigator (right side) */}
+      {/* Side dots navigator */}
       <div className="fixed right-6 top-1/2 -translate-y-1/2 z-40 hidden xl:flex flex-col items-end gap-3">
         {sections.map(({ id, label, num }) => {
           const isActive = active === id;
           return (
-            <a
-              key={id}
-              href={`#${id}`}
-              className="group flex items-center gap-3 no-underline"
-            >
-              {/* Label */}
+            <a key={id} href={`#${id}`} className="group flex items-center gap-3 no-underline">
+              {/* Label — visible on hover */}
               <span
-                className="font-mono text-[10px] tracking-widest uppercase transition-all duration-200 opacity-0 group-hover:opacity-100"
-                style={{ color: isActive ? '#58a6ff' : '#8b949e' }}
-              >
+                className="font-mono text-[10px] tracking-widest uppercase transition-all duration-200 opacity-0 group-hover:opacity-100 whitespace-nowrap"
+                style={{ color: isActive ? 'var(--accent)' : 'var(--text-muted)' }}>
                 {num} {label}
               </span>
-
               {/* Dot */}
               <div
-                className="relative flex items-center justify-center transition-all duration-300"
+                className="transition-all duration-300"
                 style={{
-                  width: isActive ? '24px' : '6px',
-                  height: isActive ? '6px' : '6px',
+                  width:        isActive ? '24px' : '6px',
+                  height:       '6px',
                   borderRadius: '999px',
-                  background: isActive
-                    ? 'linear-gradient(to right, #58a6ff, #d2a8ff)'
-                    : '#30363d',
-                  boxShadow: isActive ? '0 0 12px rgba(88,166,255,0.5)' : 'none',
-                }}
-              />
+                  background:   isActive ? 'var(--accent)' : 'var(--border)',
+                  boxShadow:    isActive ? '0 0 10px rgba(34,211,238,0.5)' : 'none',
+                }} />
             </a>
           );
         })}

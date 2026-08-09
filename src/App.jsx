@@ -12,35 +12,48 @@ import AnnouncementBar from './components/ui/AnnouncementBar';
 import Preloader from './components/ui/Preloader';
 import SectionNavigator from './components/ui/SectionNavigator';
 import WhatsAppButton from './components/ui/WhatsAppButton';
+import ThemeToggle from './components/ui/ThemeToggle';
+import CinematicBackground from './components/ui/CinematicBackground';
+import AbstractShapes from './components/3d/AbstractShapes';
+import useTilt from './hooks/useTilt';
 
 const App = () => {
   const [loading, setLoading] = useState(true);
+  const [isDark,  setIsDark]  = useState(true);
+
+  // Apply theme class
+  useEffect(() => {
+    const html = document.documentElement;
+    isDark ? html.classList.remove('light') : html.classList.add('light');
+  }, [isDark]);
 
   useEffect(() => {
-    // Clear hash on reload if user requested to land on top/about. 
-    // The user said "refresh hoo to about anah chiyah nh kah skill"
-    // By clearing the hash on mount, the page stays at the top.
     if (window.location.hash) {
       window.history.replaceState(null, '', window.location.pathname);
       window.scrollTo(0, 0);
     }
-
-    const timer = setTimeout(() => {
-      setLoading(false);
-    }, 2000);
+    const timer = setTimeout(() => setLoading(false), 1800);
     return () => clearTimeout(timer);
   }, []);
 
+  // 3D tilt on all .tilt-card elements (activates after preloader done)
+  useTilt('.tilt-card');
+
   return (
-    <div className="bg-[#0d1117] text-[#e6edf3] font-body selection:bg-[#58a6ff]/30 selection:text-white">
+    <div style={{ backgroundColor: 'var(--bg)', color: 'var(--text-primary)', minHeight: '100vh', position: 'relative' }}>
       <Preloader isLoaded={!loading} />
 
       {!loading && (
-        <div className="relative min-h-screen">
-          <SectionNavigator />
-          <WhatsAppButton />
+        <>
+          {/* Fixed cinematic 3D background — always behind everything */}
+          <CinematicBackground />
+          <AbstractShapes />
 
           <div className="relative z-10 w-full">
+            <SectionNavigator />
+            <WhatsAppButton />
+            <ThemeToggle isDark={isDark} onToggle={() => setIsDark(d => !d)} />
+
             <AnnouncementBar />
             <Navbar />
             <main>
@@ -54,7 +67,7 @@ const App = () => {
               <Footer />
             </main>
           </div>
-        </div>
+        </>
       )}
     </div>
   );

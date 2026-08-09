@@ -105,16 +105,16 @@ const ExperienceCard = ({ exp, index }) => {
 
         {/* Card content */}
         <div
-          className="flex-1 rounded-xl p-6 mb-8 transition-all duration-300 group-hover:-translate-y-1"
+          className="flex-1 rounded-xl p-5 mb-10 transition-all duration-300 group-hover:-translate-y-1 card"
           style={{
-            background: '#161b22',
-            border: `1px solid #30363d`,
+            background: 'var(--surface)',
+            border: `1px solid var(--border)`,
           }}
           onMouseEnter={(e) => { e.currentTarget.style.borderColor = `${exp.color}40`; }}
-          onMouseLeave={(e) => { e.currentTarget.style.borderColor = '#30363d'; }}
+          onMouseLeave={(e) => { e.currentTarget.style.borderColor = 'var(--border)'; }}
         >
           {/* Header row */}
-          <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 mb-5">
+          <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-5 mb-5">
             <div>
               {/* Status badge */}
               {exp.status === 'current' && (
@@ -140,7 +140,7 @@ const ExperienceCard = ({ exp, index }) => {
                 <span>{exp.location}</span>
               </div>
               <div className="mt-2 font-mono text-xs px-2.5 py-0.5 rounded"
-                style={{ background: '#0d1117', border: '1px solid #30363d', color: '#8b949e' }}>
+                style={{ background: 'var(--bg)', border: '1px solid var(--border)', color: 'var(--text-secondary)' }}>
                 {exp.type}
               </div>
             </div>
@@ -163,7 +163,7 @@ const ExperienceCard = ({ exp, index }) => {
           </ul>
 
           {/* Tech stack */}
-          <div className="flex flex-wrap gap-1.5">
+          <div className="flex flex-wrap gap-2">
             {exp.tech.map((t, i) => (
               <span key={i} className="tag">{t}</span>
             ))}
@@ -182,35 +182,42 @@ const Experience = () => {
       gsap.fromTo('.exp-header',
         { opacity: 0, y: 30 },
         { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out',
-          scrollTrigger: { trigger: sectionRef.current, start: 'top 75%' } }
+          scrollTrigger: { trigger: sectionRef.current, start: 'top 75%', toggleActions: 'play none none reverse' } }
       );
     }, sectionRef);
     return () => ctx.revert();
   }, []);
 
+
   return (
-    <section ref={sectionRef} id="experience" className="py-28 md:py-36 relative">
+    <>
+      <div className="section-beam mx-auto max-w-7xl px-6" />
+
+      <section ref={sectionRef} id="experience" className="py-28 md:py-35 relative overflow-hidden">
+
+      {/* Ambient orbs */}
+      <div className="orb orb-purple w-[500px] h-[500px] absolute -left-32 top-1/3 pointer-events-none" style={{ opacity: 0.5 }} />
 
       {/* Dot grid accent */}
       <div className="absolute right-0 inset-y-0 w-1/3 dot-grid opacity-20 pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-6">
-        <div className="grid lg:grid-cols-[360px_1fr] gap-12 lg:gap-20">
+        <div className="grid lg:grid-cols-[360px_1fr] gap-10 lg:gap-20">
 
           {/* ─── LEFT: Section info ─── */}
           <div className="exp-header">
-            <p className="section-label mb-4">Work Experience</p>
-            <h2 className="section-title text-4xl md:text-5xl mb-6">
+            <p className="section-label mb-5">Work Experience</p>
+            <h2 className="section-title text-4xl md:text-5xl mb-5">
               Career<br />
               <span className="text-gradient">Timeline.</span>
             </h2>
-            <p className="text-secondary leading-relaxed text-sm mb-8 max-w-xs">
+            <p className="text-secondary leading-relaxed text-sm mb-10 max-w-xs">
               Real-world engineering experience — building production features in agile on-site and remote environments from day one.
             </p>
 
             {/* Summary card */}
-            <div className="rounded-xl p-5" style={{ background: '#161b22', border: '1px solid #30363d' }}>
-              <p className="font-mono text-xs text-muted uppercase tracking-widest mb-4">// quick stats</p>
+            <div className="rounded-xl p-5 card" style={{ background: 'var(--surface)', border: '1px solid var(--border)' }}>
+              <p className="font-mono text-xs text-muted uppercase tracking-widest mb-5">// quick stats</p>
               <div className="space-y-3">
                 {[
                   { label: 'Freelance Projects', value: '3+', color: '#1dbf73' },
@@ -232,12 +239,13 @@ const Experience = () => {
               <ExperienceCard key={exp.id} exp={exp} index={i} />
             ))}
 
-            <div className="h-8" />
+            <div className="h-10" />
           </div>
 
         </div>
       </div>
     </section>
+    </>
   );
 };
 

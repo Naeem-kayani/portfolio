@@ -95,16 +95,16 @@ const ProjectCard = ({ project, index }) => {
 
       {/* Content */}
       <div className="w-full lg:w-1/2">
-        <p className="font-mono text-accent text-xs tracking-widest uppercase mb-3">
+        <p className="font-mono text-accent text-xs tracking-widest uppercase mb-5">
           0{index + 1} / 0{projects.length}
         </p>
         <h3 className="font-display font-bold text-3xl md:text-4xl text-primary leading-tight mb-5">
           {project.title}
         </h3>
-        <p className="text-muted-light leading-relaxed mb-6">{project.solution}</p>
+        <p className="text-muted-light leading-relaxed mb-5">{project.solution}</p>
 
         {/* Features */}
-        <ul className="space-y-2 mb-7">
+        <ul className="space-y-2 mb-5">
           {project.features.map((f, i) => (
             <li key={i} className="flex items-start gap-3 text-sm text-muted">
               <span className="text-accent mt-0.5 flex-shrink-0">›</span>
@@ -114,14 +114,14 @@ const ProjectCard = ({ project, index }) => {
         </ul>
 
         {/* Tech stack */}
-        <div className="flex flex-wrap gap-2 mb-8">
+        <div className="flex flex-wrap gap-5 mb-5">
           {project.tech.map((t, i) => (
             <span key={i} className="tag">{t}</span>
           ))}
         </div>
 
         {/* Links */}
-        <div className="flex flex-wrap gap-3">
+        <div className="flex flex-wrap gap-5">
           {/* GitHub button */}
           {project.github ? (
             <a href={project.github} target="_blank" rel="noopener noreferrer"
@@ -151,12 +151,16 @@ const Projects = () => {
   const sectionRef = useRef(null);
 
   return (
-    <section ref={sectionRef} id="projects" className="py-28 md:py-36 relative">
+    <>
+      <div className="section-beam mx-auto max-w-7xl px-6" />
+
+      <section ref={sectionRef} id="projects" className="py-28 md:py-35 relative overflow-hidden">
+      <div className="orb orb-blue w-[450px] h-[450px] absolute -right-32 top-1/4 pointer-events-none" style={{ opacity: 0.5 }} />
       <div className="max-w-7xl mx-auto px-6">
         {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-20">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-20">
           <div>
-            <p className="section-label mb-4">Selected Work</p>
+            <p className="section-label mb-5">Selected Work</p>
             <h2 className="section-title text-4xl md:text-5xl">
               Things I've <span className="text-gradient">Built.</span>
             </h2>
@@ -168,14 +172,16 @@ const Projects = () => {
         </div>
 
         {/* Projects */}
-        <div className="space-y-32">
+        <div className="space-y-20">
           {projects.map((project, i) => (
             <ProjectCard key={project.id} project={project} index={i} />
           ))}
         </div>
       </div>
     </section>
+    </>
   );
 };
+
 
 export default Projects;
