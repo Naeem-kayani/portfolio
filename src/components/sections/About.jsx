@@ -30,13 +30,17 @@ const About = () => {
       );
 
       // Quality cards — 3D flip in from bottom (staggered)
-      gsap.fromTo('.quality-card-wrap',
-        { opacity: 0, rotationY: -45, z: -200, transformOrigin: 'left center', scale: 0.85 },
-        {
-          opacity: 1, rotationY: 0, z: 0, scale: 1,
-          duration: 0.9, stagger: 0.13, ease: 'power3.out',
-          scrollTrigger: { trigger: '.quality-grid', start: 'top 82%', toggleActions: 'play none none reverse' }
-        }
+      const flipTl = gsap.timeline({
+        scrollTrigger: { trigger: '.quality-grid', start: 'top 82%', toggleActions: 'play none none reverse' }
+      });
+      flipTl.fromTo('.quality-card-wrap',
+        { opacity: 0, y: 60, scale: 0.9 },
+        { opacity: 1, y: 0, scale: 1, duration: 0.8, stagger: 0.15, ease: 'power3.out' }
+      )
+      .fromTo('.quality-card-wrap .flip-inner',
+        { rotationY: -180 },
+        { rotationY: 0, duration: 1.4, stagger: 0.15, ease: 'power3.out' },
+        "<0.2"
       );
 
       // Stats — count-up stagger
@@ -85,7 +89,10 @@ const About = () => {
           {/* ── 3D FLIP QUALITY CARDS ────────────────────────── */}
           <div className="quality-grid grid sm:grid-cols-2 xl:grid-cols-4 gap-5 mb-16" style={{ perspective: '1200px' }}>
             {qualities.map(({ Icon, title, text, backText, color }, i) => (
-              <div key={i} className="quality-card-wrap flip-card h-64" style={{ perspective: '800px' }}>
+              <div key={i} className="quality-card-wrap flip-card h-64" style={{ perspective: '800px' }}
+                onMouseEnter={(e) => gsap.to(e.currentTarget.querySelector('.flip-inner'), { rotationY: 180, duration: 1.0, ease: 'power3.out', overwrite: 'auto' })}
+                onMouseLeave={(e) => gsap.to(e.currentTarget.querySelector('.flip-inner'), { rotationY: 0, duration: 1.0, ease: 'power3.out', overwrite: 'auto' })}
+              >
                 <div className="flip-inner">
                   {/* FRONT */}
                   <div className="flip-front flex flex-col justify-between p-5 cursor-default tilt-card card"
