@@ -1,5 +1,25 @@
 export const projects = [
   {
+    id: "nexus-ai",
+    title: "Nexus AI — Autonomous Agentic Intelligence System",
+    category: "AI Engine",
+    description: "I engineered a production-ready, autonomous AI agent capable of reasoning, acting, and fetching real-time internet data with zero-latency caching and 100% uptime through intelligent fault tolerance.",
+    tech: ["React", "FastAPI", "Python", "LangChain", "Gemini 3.5", "Llama 3"],
+    problem: "Standard LLM API wrappers suffer from hallucinations, lack internet access, and crash during API rate limits.",
+    solution: "Built a resilient backend with dual-LLM fallback (OpenRouter & Gemini), a semantic router for zero-cost caching, and an autonomous ReAct loop (Tavily) for real-time web research.",
+    features: [
+      "Semantic Routing & Zero-Cost Caching (0ms latency)",
+      "Dual-LLM Fallback Mechanism (Fault Tolerance)",
+      "Autonomous ReAct Agent Loop (Web Browsing)",
+      "Prompt Engineering & Data Optimization",
+      "Brand Identity Override Guardrails"
+    ],
+    github: null,
+    githubLabel: "Private System",
+    live: "",
+    image: "/mockups/nexus_ai.jpg",
+  },
+  {
     id: "pracsmart",
     title: "PracSmart — Smart Medical Practice Software",
     category: "AI & Full-Stack",

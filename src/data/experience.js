@@ -1,5 +1,14 @@
 export const experience = [
   {
+    id: 0,
+    company: "Nexus AI",
+    role: "Full-Stack AI Engineer",
+    type: "Remote (Independent Project)",
+    date: "Aug 2026 - Present",
+    description: "Engineered a production-ready, autonomous AI agent (Nexus AI) capable of reasoning and fetching real-time internet data. Built a highly resilient backend with dual-LLM fallback, semantic routing, and a LangChain ReAct loop.",
+    tech: ["React", "Python", "FastAPI", "LangChain", "Gemini", "Llama 3"]
+  },
+  {
     id: 1,
     company: "DevXcel",
     role: "Full Stack Developer Intern",
