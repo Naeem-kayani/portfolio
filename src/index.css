@@ -43,19 +43,19 @@
 ================================================================ */
 html.light {
   /* ── Backgrounds ─────────────────────────────────────────── */
-  --bg:            #f3f4f6;   /* soft neutral grey */
-  --bg-alt:        #e5e7eb;   /* deeper grey for contrast */
+  --bg:            #e2e8f0;   /* deeper slate grey (reduces monitor light emission) */
+  --bg-alt:        #cbd5e1;   /* darker grey for depth */
   --surface:       #ffffff;   /* pure white cards so they stand out */
-  --surface-alt:   #f9fafb;
-  --surface-hover: #f3f4f6;
-  --border:        #d1d5db;   /* visible neutral grey border */
-  --border-subtle: rgba(0,0,0,0.08);
+  --surface-alt:   #f1f5f9;
+  --surface-hover: #e2e8f0;
+  --border:        #94a3b8;   /* visible neutral grey border */
+  --border-subtle: rgba(0,0,0,0.12);
 
   /* ── Text ────────────────────────────────────────────────── */
-  --text-primary:    #111827;   /* deep gray-900 */
-  --text-secondary:  #374151;   /* gray-700 */
-  --text-muted:      #6b7280;   /* gray-500 */
-  --text-muted-light:#1f2937;   /* dark gray for emphasis */
+  --text-primary:    #0f172a;   /* deep gray-900 */
+  --text-secondary:  #334155;   /* gray-700 */
+  --text-muted:      #475569;   /* gray-600 */
+  --text-muted-light:#1e293b;   /* dark gray for emphasis */
 
   /* ── Accent — deep amber/gold (keeps the premium feel) */
   --accent:        #b45309;   /* amber-700                           */
@@ -72,10 +72,19 @@ html.light {
   --card-border:   rgba(0,0,0,0.08);
 
   /* ── Geometric bg shapes ─────────────────────────────────── */
-  --geo-color-1: rgba(180,83,9,0.07);
-  --geo-color-2: rgba(217,119,6,0.06);
-  --geo-color-3: rgba(4,120,87,0.05);
+  --geo-color-1: rgba(180,83,9,0.02);
+  --geo-color-2: rgba(217,119,6,0.02);
+  --geo-color-3: rgba(4,120,87,0.01);
 }
+
+/* Dim the ambient glowing lights heavily in light mode to prevent eye strain */
+html.light .bg-layer-far,
+html.light .bg-layer-mid,
+html.light .bg-layer-near {
+  opacity: 0.25 !important;
+  filter: brightness(0.8);
+}
+
 
 /* ================================================================
    BASE
