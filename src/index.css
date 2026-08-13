@@ -43,21 +43,21 @@
 ================================================================ */
 html.light {
   /* ── Backgrounds ─────────────────────────────────────────── */
-  --bg:            #fffdf7;   /* warm parchment — like fine paper   */
-  --bg-alt:        #fdf6e3;   /* old ivory                           */
-  --surface:       #ffffff;
-  --surface-alt:   #faf7f0;
-  --surface-hover: #f5ede0;
-  --border:        #e5d8c2;   /* warm tan dividers                   */
-  --border-subtle: rgba(120,80,20,0.1);
+  --bg:            #f3f4f6;   /* soft neutral grey */
+  --bg-alt:        #e5e7eb;   /* deeper grey for contrast */
+  --surface:       #ffffff;   /* pure white cards so they stand out */
+  --surface-alt:   #f9fafb;
+  --surface-hover: #f3f4f6;
+  --border:        #d1d5db;   /* visible neutral grey border */
+  --border-subtle: rgba(0,0,0,0.08);
 
   /* ── Text ────────────────────────────────────────────────── */
-  --text-primary:    #1a1208;   /* almost-black warm                   */
-  --text-secondary:  #5c4a2a;   /* warm walnut                         */
-  --text-muted:      #8a6e45;   /* golden brown                        */
-  --text-muted-light:#3d2b10;   /* dark walnut                         */
+  --text-primary:    #111827;   /* deep gray-900 */
+  --text-secondary:  #374151;   /* gray-700 */
+  --text-muted:      #6b7280;   /* gray-500 */
+  --text-muted-light:#1f2937;   /* dark gray for emphasis */
 
-  /* ── Accent — deep amber/gold (completely diff from dark cyan) */
+  /* ── Accent — deep amber/gold (keeps the premium feel) */
   --accent:        #b45309;   /* amber-700                           */
   --accent-dark:   #92400e;   /* amber-800                           */
   --accent-green:  #047857;   /* emerald-700                         */
@@ -68,8 +68,8 @@ html.light {
   --glow-sm:       rgba(180,83,9,0.06);
 
   /* ── Cards ───────────────────────────────────────────────── */
-  --card-bg:       rgba(255,253,247,0.95);
-  --card-border:   rgba(120,80,20,0.12);
+  --card-bg:       rgba(255,255,255,0.95);
+  --card-border:   rgba(0,0,0,0.08);
 
   /* ── Geometric bg shapes ─────────────────────────────────── */
   --geo-color-1: rgba(180,83,9,0.07);
