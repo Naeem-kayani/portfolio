@@ -90,12 +90,21 @@ const About = () => {
           <div className="quality-grid grid sm:grid-cols-2 xl:grid-cols-4 gap-5 mb-16" style={{ perspective: '1200px' }}>
             {qualities.map(({ Icon, title, text, backText, color }, i) => (
               <div key={i} className="quality-card-wrap flip-card h-64" style={{ perspective: '800px' }}
-                onMouseEnter={(e) => gsap.to(e.currentTarget.querySelector('.flip-inner'), { rotationY: 180, duration: 1.0, ease: 'power3.out', overwrite: 'auto' })}
-                onMouseLeave={(e) => gsap.to(e.currentTarget.querySelector('.flip-inner'), { rotationY: 0, duration: 1.0, ease: 'power3.out', overwrite: 'auto' })}
+                onClick={(e) => {
+                  const inner = e.currentTarget.querySelector('.flip-inner');
+                  const isFlipped = inner.dataset.flipped === 'true';
+                  if (isFlipped) {
+                    gsap.to(inner, { rotationY: 0, duration: 1.0, ease: 'power3.out', overwrite: 'auto' });
+                    inner.dataset.flipped = 'false';
+                  } else {
+                    gsap.to(inner, { rotationY: 180, duration: 1.0, ease: 'power3.out', overwrite: 'auto' });
+                    inner.dataset.flipped = 'true';
+                  }
+                }}
               >
                 <div className="flip-inner">
                   {/* FRONT */}
-                  <div className="flip-front flex flex-col justify-between p-5 cursor-default tilt-card card"
+                  <div className="flip-front flex flex-col justify-between p-5 cursor-pointer tilt-card card"
                     style={{ background: 'var(--surface)' }}>
                     {/* Corner glow */}
                     <div className="absolute top-0 right-0 w-20 h-20 rounded-bl-[60%] rounded-tr-[16px] opacity-20 pointer-events-none"
@@ -110,12 +119,12 @@ const About = () => {
                     </div>
                     {/* Flip hint */}
                     <div className="absolute bottom-3 right-4 font-mono text-[9px] opacity-40" style={{ color }}>
-                      hover →
+                      click →
                     </div>
                   </div>
 
                   {/* BACK */}
-                  <div className="flip-back flex flex-col items-center justify-center p-5 text-center card"
+                  <div className="flip-back flex flex-col items-center justify-center p-5 text-center card cursor-pointer"
                     style={{ background: `linear-gradient(135deg, ${color}18 0%, ${color}06 100%)`, borderColor: `${color}30` }}>
                     <Icon size={32} style={{ color, marginBottom: '0.75rem' }} />
                     <h3 className="font-display font-semibold text-sm mb-2" style={{ color: 'var(--text-primary)' }}>{title}</h3>
