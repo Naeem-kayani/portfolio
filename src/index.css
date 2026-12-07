@@ -8,73 +8,66 @@
    DARK THEME — Deep Slate (default)
 ================================================================ */
 :root {
-  --bg:            #0f172a;
-  --bg-alt:        #111827;
-  --surface:       #1e293b;
-  --surface-alt:   #263348;
-  --surface-hover: #2d3f56;
-  --border:        #334155;
-  --border-subtle: rgba(148,163,184,0.1);
+  --bg:            #050914;
+  --bg-alt:        #080f20;
+  --surface:       #0b1326;
+  --surface-alt:   #111c36;
+  --surface-hover: #172546;
+  --border:        rgba(148,163,184,0.16);
+  --border-subtle: rgba(148,163,184,0.10);
 
-  --text-primary:    #f1f5f9;
-  --text-secondary:  #94a3b8;
-  --text-muted:      #64748b;
-  --text-muted-light:#cbd5e1;
+  --text-primary:    #f8fafc;
+  --text-secondary:  #cbd5e1;
+  --text-muted:      #94a3b8;
+  --text-muted-light:#e2e8f0;
 
   --accent:        #22d3ee;
   --accent-dark:   #0891b2;
-  --accent-green:  #22c55e;
+  --accent-green:  #10b981;
   --accent-rgb:    34,211,238;
 
-  --glow-primary:  rgba(34,211,238,0.15);
-  --glow-sm:       rgba(34,211,238,0.07);
-  --card-bg:       rgba(30,41,59,0.85);
-  --card-border:   rgba(148,163,184,0.1);
+  --glow-primary:  rgba(34,211,238,0.18);
+  --glow-sm:       rgba(34,211,238,0.08);
+  --card-bg:       rgba(11,19,38,0.90);
+  --card-border:   rgba(148,163,184,0.14);
 
   /* 3D scene */
-  --geo-color-1: rgba(34,211,238,0.12);
-  --geo-color-2: rgba(99,102,241,0.10);
-  --geo-color-3: rgba(34,197,94,0.08);
+  --geo-color-1: rgba(34,211,238,0.10);
+  --geo-color-2: rgba(99,102,241,0.08);
+  --geo-color-3: rgba(16,185,129,0.07);
 }
 
 /* ================================================================
-   LIGHT THEME — Warm Cream / Gold / Deep Navy (100% different identity)
-   Think: premium editorial, Awwwards finalist, luxury agency
+   LIGHT THEME — Clean Executive Editorial
 ================================================================ */
 html.light {
-  /* ── Backgrounds ─────────────────────────────────────────── */
-  --bg:            #e2e8f0;   /* deeper slate grey (reduces monitor light emission) */
-  --bg-alt:        #cbd5e1;   /* darker grey for depth */
-  --surface:       #ffffff;   /* pure white cards so they stand out */
+  --bg:            #f8fafc;
+  --bg-alt:        #f1f5f9;
+  --surface:       #ffffff;
   --surface-alt:   #f1f5f9;
   --surface-hover: #e2e8f0;
-  --border:        #94a3b8;   /* visible neutral grey border */
-  --border-subtle: rgba(0,0,0,0.12);
+  --border:        #cbd5e1;
+  --border-subtle: rgba(15,23,42,0.08);
 
-  /* ── Text ────────────────────────────────────────────────── */
-  --text-primary:    #0f172a;   /* deep gray-900 */
-  --text-secondary:  #334155;   /* gray-700 */
-  --text-muted:      #475569;   /* gray-600 */
-  --text-muted-light:#1e293b;   /* dark gray for emphasis */
+  --text-primary:    #0f172a;
+  --text-secondary:  #334155;
+  --text-muted:      #475569;
+  --text-muted-light:#1e293b;
 
-  /* ── Accent — deep amber/gold (keeps the premium feel) */
-  --accent:        #b45309;   /* amber-700                           */
-  --accent-dark:   #92400e;   /* amber-800                           */
-  --accent-green:  #047857;   /* emerald-700                         */
-  --accent-rgb:    180,83,9;
+  --accent:        #0284c7;
+  --accent-dark:   #0369a1;
+  --accent-green:  #059669;
+  --accent-rgb:    2,132,199;
 
-  /* ── Glow / shadows ─────────────────────────────────────── */
-  --glow-primary:  rgba(180,83,9,0.12);
-  --glow-sm:       rgba(180,83,9,0.06);
+  --glow-primary:  rgba(2,132,199,0.14);
+  --glow-sm:       rgba(2,132,199,0.07);
 
-  /* ── Cards ───────────────────────────────────────────────── */
-  --card-bg:       rgba(255,255,255,0.95);
-  --card-border:   rgba(0,0,0,0.08);
+  --card-bg:       rgba(255,255,255,0.96);
+  --card-border:   rgba(15,23,42,0.10);
 
-  /* ── Geometric bg shapes ─────────────────────────────────── */
-  --geo-color-1: rgba(180,83,9,0.02);
-  --geo-color-2: rgba(217,119,6,0.02);
-  --geo-color-3: rgba(4,120,87,0.01);
+  --geo-color-1: rgba(2,132,199,0.03);
+  --geo-color-2: rgba(99,102,241,0.03);
+  --geo-color-3: rgba(5,150,105,0.02);
 }
 
 /* Dim the ambient glowing lights heavily in light mode to prevent eye strain */
@@ -102,7 +95,6 @@ html.light .bg-layer-near {
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
     min-height: 100vh;
-    perspective: 1200px;   /* enables 3D depth on child elements */
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -152,16 +144,17 @@ html.light .bg-layer-near {
     text-decoration: none;
     transition: all 0.25s ease;
     cursor: pointer;
-    background: var(--accent);
-    color: #ffffff;
+    background: linear-gradient(95deg, var(--accent) 0%, var(--accent-green) 100%);
+    color: #050914;
+    font-weight: 700;
     border: none;
-    box-shadow: 0 4px 20px rgba(var(--accent-rgb),0.35);
+    box-shadow: 0 6px 24px rgba(var(--accent-rgb),0.32);
     letter-spacing: 0.01em;
   }
   .btn-primary:hover {
-    transform: translateY(-3px) scale(1.02);
-    box-shadow: 0 8px 36px rgba(var(--accent-rgb),0.5);
-    filter: brightness(1.08);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 34px rgba(var(--accent-rgb),0.45);
+    filter: brightness(1.06);
   }
   html.light .btn-primary { color: #ffffff; }
 

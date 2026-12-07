@@ -18,7 +18,7 @@ const WhatsAppButton = () => {
       aria-label="Chat on WhatsApp"
       className="fixed right-5 z-[200] inline-flex items-center gap-2.5 rounded-full px-4 py-3 text-sm font-semibold no-underline transition-all duration-500"
       style={{
-        top: '8rem',
+        bottom: '1.25rem',
         background: 'rgba(21, 128, 61, 0.95)',
         border: '1px solid rgba(34,197,94,0.4)',
         color: '#fff',

@@ -16,7 +16,7 @@ const ThemeToggle = ({ isDark, onToggle }) => {
       title={isDark ? 'Light mode' : 'Dark mode'}
       className="fixed z-[200] w-11 h-11 rounded-full flex items-center justify-center transition-all duration-500"
       style={{
-        top: '11.5rem',
+        bottom: '4.75rem',
         right: '1.25rem',
         background: 'var(--surface)',
         border: '1px solid rgba(var(--accent-rgb,34,211,238),0.35)',

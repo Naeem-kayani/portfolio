@@ -3,13 +3,12 @@ import { personalData } from '../../data/personal';
 import { FaGithub } from 'react-icons/fa';
 
 const navLinks = [
-  { label: 'About',      href: '#about',      num: '01', type: 'anchor' },
-  { label: 'Work',       href: '#projects',   num: '02', type: 'anchor' },
+  { label: 'Philosophy', href: '#about',      num: '01', type: 'anchor' },
+  { label: 'Systems',    href: '#projects',   num: '02', type: 'anchor' },
   { label: 'Services',   href: '#services',   num: '03', type: 'anchor' },
   { label: 'Experience', href: '#experience', num: '04', type: 'anchor' },
   { label: 'Skills',     href: '#skills',     num: '05', type: 'anchor' },
   { label: 'Contact',    href: '#contact',    num: '06', type: 'anchor' },
-  { label: 'Resume',     href: personalData.resumeUrl || '#', num: '07', type: 'external' },
 ];
 
 const Logo = () => (
@@ -97,8 +96,8 @@ const Navbar = () => {
             onMouseLeave={e => { e.currentTarget.style.borderColor = 'var(--border)';            e.currentTarget.style.color = 'var(--text-secondary)'; }}>
             <FaGithub size={13} /> GitHub
           </a>
-          <a href="#contact" className="btn-primary" style={{ padding: '8px 18px', fontSize: '12px' }}>
-            Let&apos;s Work Together
+          <a href={personalData.calBookingUrl} target="_blank" rel="noopener noreferrer" className="btn-primary" style={{ padding: '8px 18px', fontSize: '12px' }}>
+            Book 15-Min Call
           </a>
         </div>
 

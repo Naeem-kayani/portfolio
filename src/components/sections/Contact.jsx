@@ -1,103 +1,138 @@
-import React, { useEffect, useRef } from 'react';
+import React from 'react';
 import { personalData } from '../../data/personal';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { FaGithub, FaLinkedin, FaEnvelope, FaWhatsapp } from 'react-icons/fa';
+import { FaGithub, FaLinkedin, FaEnvelope, FaWhatsapp, FaCalendarAlt } from 'react-icons/fa';
 import { SiFiverr } from 'react-icons/si';
 
-gsap.registerPlugin(ScrollTrigger);
-
-const socialLinks = [
-  { href: p => p.github,   icon: FaGithub,   label: 'GitHub',   color: 'var(--text-secondary)' },
-  { href: p => p.linkedin, icon: FaLinkedin, label: 'LinkedIn', color: '#0ea5e9' },
-  { href: p => p.fiverr,   icon: SiFiverr,   label: 'Fiverr',   color: 'var(--accent-green,#22c55e)' },
-  { href: p => p.whatsapp, icon: FaWhatsapp, label: 'WhatsApp', color: '#22c55e' },
-];
-
 const Contact = () => {
-  const sectionRef = useRef(null);
-
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      gsap.fromTo('.contact-elem',
-        { opacity: 0, y: 40 },
-        { opacity: 1, y: 0, duration: 0.9, stagger: 0.12, ease: 'power3.out',
-          scrollTrigger: { trigger: sectionRef.current, start: 'top 82%', toggleActions: 'play none none reverse' } }
-      );
-    }, sectionRef);
-    return () => ctx.revert();
-  }, []);
-
   return (
     <>
       <div className="section-beam" />
-      <section ref={sectionRef} id="contact" className="py-24 md:py-35 relative overflow-hidden">
-        <div className="orb orb-cyan w-[450px] h-[450px] absolute left-1/2 bottom-0 -translate-x-1/2 pointer-events-none" style={{ opacity: 0.4 }} />
-
+      <section id="contact" className="py-24 relative overflow-hidden">
         <div className="max-w-6xl mx-auto px-6 relative z-10">
-
-          <div className="contact-elem text-center mb-16">
-            <p className="section-label justify-center mb-5">Get In Touch</p>
-            <h2 className="section-title text-4xl md:text-5xl mb-5">
-              Let's <span className="text-gradient">Connect.</span>
+          <div className="text-center mb-14">
+            <p className="section-label justify-center mb-4">Start a Conversation</p>
+            <h2 className="section-title text-4xl md:text-5xl mb-4">
+              Let&apos;s Build <span className="text-gradient">Together.</span>
             </h2>
-            <p className="text-base max-w-lg mx-auto leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-              Available for freelance work, full-time opportunities, and interesting projects.
-              Feel free to reach out — I'll respond within 24 hours.
+            <p
+              className="text-base max-w-xl mx-auto leading-relaxed"
+              style={{ color: 'var(--text-secondary)' }}
+            >
+              Available for remote Full-Stack / Applied AI engineering roles, custom SaaS builds, Local SEO &amp; 24/7 AI automation systems. Typical reply time: under 2 hours.
             </p>
           </div>
 
-          {/* Cards */}
-          <div className="contact-elem grid md:grid-cols-2 gap-5 max-w-3xl mx-auto">
-
-            {/* Email card */}
-            <a href={`mailto:${personalData.email}`}
-              className="group flex flex-col gap-5 p-5 rounded-[16px] no-underline transition-all duration-300 hover:-translate-y-2 card"
-              style={{ background: 'var(--surface)' }}
-              onMouseEnter={e => { e.currentTarget.style.borderColor = 'rgba(34,211,238,0.35)'; e.currentTarget.style.boxShadow = '0 20px 40px rgba(0,0,0,0.25), 0 0 32px rgba(34,211,238,0.08)'; }}
-              onMouseLeave={e => { e.currentTarget.style.borderColor = 'var(--border)'; e.currentTarget.style.boxShadow = 'none'; }}>
-              <div className="w-12 h-12 rounded-[12px] flex items-center justify-center transition-transform duration-300 group-hover:scale-110"
-                style={{ background: 'rgba(34,211,238,0.1)', border: '1px solid rgba(34,211,238,0.2)' }}>
-                <FaEnvelope size={22} style={{ color: 'var(--accent)' }} />
+          {/* 3 Primary Conversion Channels */}
+          <div className="grid md:grid-cols-3 gap-5 max-w-5xl mx-auto">
+            <a
+              href={personalData.calBookingUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex flex-col gap-4 p-6 rounded-2xl no-underline transition-all duration-300 hover:-translate-y-1.5"
+              style={{
+                background: 'var(--surface)',
+                border: '1px solid rgba(34,211,238,0.35)',
+              }}
+            >
+              <div
+                className="w-12 h-12 rounded-xl flex items-center justify-center"
+                style={{ background: 'rgba(34,211,238,0.12)', border: '1px solid rgba(34,211,238,0.3)' }}
+              >
+                <FaCalendarAlt size={20} style={{ color: 'var(--accent)' }} />
               </div>
               <div>
-                <p className="font-mono text-xs uppercase tracking-widest mb-1" style={{ color: 'var(--accent)' }}>Email</p>
-                <p className="font-display font-semibold text-lg" style={{ color: 'var(--text-primary)' }}>Say Hello</p>
-                <p className="text-sm mt-1" style={{ color: 'var(--text-muted)' }}>{personalData.email}</p>
+                <p className="font-mono text-xs uppercase tracking-widest mb-1" style={{ color: 'var(--accent)' }}>
+                  Google Meet
+                </p>
+                <p className="font-display font-bold text-lg" style={{ color: 'var(--text-primary)' }}>
+                  Book 15-Min Call
+                </p>
+                <p className="text-xs mt-1.5 leading-relaxed" style={{ color: 'var(--text-muted)' }}>
+                  Pick any slot in your timezone — instant Google Meet link via Cal.com.
+                </p>
               </div>
             </a>
 
-            {/* WhatsApp card */}
-            <a href={personalData.whatsapp} target="_blank" rel="noopener noreferrer"
-              className="group flex flex-col gap-5 p-5 rounded-[16px] no-underline transition-all duration-300 hover:-translate-y-2 card"
-              style={{ background: 'var(--surface)' }}
-              onMouseEnter={e => { e.currentTarget.style.borderColor = 'rgba(34,197,94,0.35)'; e.currentTarget.style.boxShadow = '0 20px 40px rgba(0,0,0,0.25), 0 0 32px rgba(34,197,94,0.08)'; }}
-              onMouseLeave={e => { e.currentTarget.style.borderColor = 'var(--border)'; e.currentTarget.style.boxShadow = 'none'; }}>
-              <div className="w-12 h-12 rounded-[12px] flex items-center justify-center transition-transform duration-300 group-hover:scale-110"
-                style={{ background: 'rgba(34,197,94,0.1)', border: '1px solid rgba(34,197,94,0.2)' }}>
+            <a
+              href={personalData.whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex flex-col gap-4 p-6 rounded-2xl no-underline transition-all duration-300 hover:-translate-y-1.5"
+              style={{
+                background: 'var(--surface)',
+                border: '1px solid rgba(16,185,129,0.35)',
+              }}
+            >
+              <div
+                className="w-12 h-12 rounded-xl flex items-center justify-center"
+                style={{ background: 'rgba(16,185,129,0.12)', border: '1px solid rgba(16,185,129,0.3)' }}
+              >
                 <FaWhatsapp size={22} style={{ color: '#22c55e' }} />
               </div>
               <div>
-                <p className="font-mono text-xs uppercase tracking-widest mb-1" style={{ color: '#22c55e' }}>WhatsApp</p>
-                <p className="font-display font-semibold text-lg" style={{ color: 'var(--text-primary)' }}>Quick Chat</p>
-                <p className="text-sm mt-1" style={{ color: 'var(--text-muted)' }}>+92 313 5305649</p>
+                <p className="font-mono text-xs uppercase tracking-widest mb-1" style={{ color: '#22c55e' }}>
+                  WhatsApp
+                </p>
+                <p className="font-display font-bold text-lg" style={{ color: 'var(--text-primary)' }}>
+                  Instant Direct Chat
+                </p>
+                <p className="text-xs mt-1.5 font-mono" style={{ color: 'var(--text-muted)' }}>
+                  +92 313 5305649
+                </p>
+              </div>
+            </a>
+
+            <a
+              href={`mailto:${personalData.email}`}
+              className="group flex flex-col gap-4 p-6 rounded-2xl no-underline transition-all duration-300 hover:-translate-y-1.5"
+              style={{
+                background: 'var(--surface)',
+                border: '1px solid var(--border)',
+              }}
+            >
+              <div
+                className="w-12 h-12 rounded-xl flex items-center justify-center"
+                style={{ background: 'rgba(129,140,248,0.12)', border: '1px solid rgba(129,140,248,0.3)' }}
+              >
+                <FaEnvelope size={20} style={{ color: '#818cf8' }} />
+              </div>
+              <div>
+                <p className="font-mono text-xs uppercase tracking-widest mb-1" style={{ color: '#818cf8' }}>
+                  Direct Email
+                </p>
+                <p className="font-display font-bold text-lg" style={{ color: 'var(--text-primary)' }}>
+                  Studio &amp; Hiring
+                </p>
+                <p className="text-xs mt-1.5 font-mono" style={{ color: 'var(--text-muted)' }}>
+                  {personalData.email}
+                </p>
               </div>
             </a>
           </div>
 
-          {/* Social row */}
-          <div className="contact-elem flex items-center justify-center gap-5 flex-wrap mt-10">
-            {socialLinks.map(({ href, icon: Icon, label, color }) => (
-              <a key={label} href={href(personalData)} target="_blank" rel="noopener noreferrer"
-                className="flex items-center gap-2 px-4 py-2.5 rounded-[12px] font-mono text-sm no-underline transition-all duration-200 hover:-translate-y-1"
-                style={{ background: 'var(--surface)', border: '1px solid var(--border)', color: 'var(--text-secondary)' }}
-                onMouseEnter={e => { e.currentTarget.style.borderColor = color; e.currentTarget.style.color = color; e.currentTarget.style.boxShadow = `0 8px 24px rgba(0,0,0,0.2)`; }}
-                onMouseLeave={e => { e.currentTarget.style.borderColor = 'var(--border)'; e.currentTarget.style.color = 'var(--text-secondary)'; e.currentTarget.style.boxShadow = 'none'; }}>
-                <Icon size={16} /> {label}
+          {/* Secondary Verified Links Row */}
+          <div className="flex items-center justify-center gap-4 flex-wrap mt-10">
+            {[
+              { href: personalData.fiverr, icon: SiFiverr, label: 'Fiverr 5.0★ Escrow', color: '#10b981' },
+              { href: personalData.github, icon: FaGithub, label: 'GitHub', color: 'var(--text-primary)' },
+              { href: personalData.linkedin, icon: FaLinkedin, label: 'LinkedIn', color: '#38bdf8' },
+            ].map(({ href, icon: Icon, label, color }) => (
+              <a
+                key={label}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 px-4 py-2.5 rounded-xl font-mono text-xs font-semibold no-underline transition-all duration-200 hover:-translate-y-0.5"
+                style={{
+                  background: 'var(--surface)',
+                  border: '1px solid var(--border)',
+                  color,
+                }}
+              >
+                <Icon size={15} /> {label}
               </a>
             ))}
           </div>
-
         </div>
       </section>
     </>

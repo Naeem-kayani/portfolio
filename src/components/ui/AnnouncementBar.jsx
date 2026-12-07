@@ -1,69 +1,55 @@
 import React from 'react';
-import { FaWhatsapp } from 'react-icons/fa';
+import { FaWhatsapp, FaCalendarAlt } from 'react-icons/fa';
 import { SiFiverr } from 'react-icons/si';
-
-const items = [
-  { type: 'text', content: '● Available for freelance work on Fiverr' },
-  { type: 'link', href: 'https://wa.me/923135305649?text=Hi%20Muhammad%20Naeem%2C%20I%20want%20to%20discuss%20a%20project.', icon: 'whatsapp', content: '+92 313 5305649' },
-  { type: 'divider' },
-  { type: 'text', content: '⭐ 5.0 Rating · Full-Stack · MERN · .NET · FastAPI' },
-  { type: 'link', href: 'https://www.fiverr.com/s/LdaERGp', icon: 'fiverr', content: 'Hire on Fiverr' },
-  { type: 'divider' },
-];
+import { personalData } from '../../data/personal';
 
 const AnnouncementBar = () => {
   return (
     <div
-      className="relative z-[70] overflow-hidden"
+      className="relative z-[70] border-b"
       style={{
-        height: '36px',
-        borderBottom: '1px solid rgba(34,211,238,0.12)',
-        background: 'var(--surface)',
+        borderColor: 'rgba(34,211,238,0.16)',
+        background: 'var(--bg-alt)',
       }}
     >
-      {/* Left + right edge fade masks so text dissolves cleanly */}
-      <div className="absolute left-0 top-0 bottom-0 w-16 z-10 pointer-events-none"
-        style={{ background: 'linear-gradient(to right, var(--surface), transparent)' }} />
-      <div className="absolute right-0 top-0 bottom-0 w-16 z-10 pointer-events-none"
-        style={{ background: 'linear-gradient(to left, var(--surface), transparent)' }} />
+      <div className="max-w-7xl mx-auto px-6 py-2 flex flex-wrap items-center justify-between gap-3 text-[11px] font-mono">
+        <div className="flex items-center gap-3 flex-wrap" style={{ color: 'var(--text-secondary)' }}>
+          <span className="inline-flex items-center gap-1.5 text-emerald-400 font-semibold">
+            ● Available for Remote Engineering &amp; AI Projects
+          </span>
+          <span className="hidden sm:inline opacity-40">|</span>
+          <span className="hidden sm:inline">
+            ★ 5.0 Verified UK · US · Canada · 12+ Systems Shipped
+          </span>
+        </div>
 
-      {/* Scrolling track — duplicated content for seamless loop */}
-      <div className="flex items-center h-full" style={{ width: 'max-content', animation: 'marquee 32s linear infinite' }}>
-        {[...Array(2)].map((_, copy) => (
-          <React.Fragment key={copy}>
-            {items.map((item, i) => {
-              if (item.type === 'divider') {
-                return (
-                  <span key={`${copy}-d-${i}`} className="mx-6 text-[var(--text-muted)] select-none">·</span>
-                );
-              }
-              if (item.type === 'link') {
-                return (
-                  <a
-                    key={`${copy}-l-${i}`}
-                    href={item.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 no-underline transition-colors duration-200 whitespace-nowrap mr-4"
-                    style={{ color: item.icon === 'whatsapp' ? '#22c55e' : 'var(--accent)', fontSize: '12px', fontFamily: 'JetBrains Mono, monospace' }}
-                  >
-                    {item.icon === 'whatsapp' ? <FaWhatsapp size={12} /> : <SiFiverr size={12} />}
-                    {item.content}
-                  </a>
-                );
-              }
-              return (
-                <span
-                  key={`${copy}-t-${i}`}
-                  className="whitespace-nowrap mr-4"
-                  style={{ color: 'var(--text-secondary)', fontSize: '12px', fontFamily: 'JetBrains Mono, monospace' }}
-                >
-                  {item.content}
-                </span>
-              );
-            })}
-          </React.Fragment>
-        ))}
+        <div className="flex items-center gap-4">
+          <a
+            href={personalData.calBookingUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 no-underline hover:underline"
+            style={{ color: 'var(--accent)' }}
+          >
+            <FaCalendarAlt size={11} /> Free 15-Min Call
+          </a>
+          <a
+            href={personalData.fiverr}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 no-underline hover:underline text-emerald-400"
+          >
+            <SiFiverr size={12} /> Fiverr 5.0★
+          </a>
+          <a
+            href={personalData.whatsapp}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden md:inline-flex items-center gap-1.5 no-underline hover:underline text-emerald-400"
+          >
+            <FaWhatsapp size={12} /> +92 313 5305649
+          </a>
+        </div>
       </div>
     </div>
   );
