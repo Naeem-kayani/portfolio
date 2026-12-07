@@ -15,7 +15,7 @@ export const personalData = {
   github: 'https://github.com/Naeem-kayani',
   linkedin: 'https://www.linkedin.com/in/muhammad-naeem-kayani-1302a3232',
   fiverr: 'https://www.fiverr.com/s/LdaERGp',
-  whatsapp: 'https://wa.me/923135305649?text=Hi%20Naeem%2C%20I%20visited%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project%20or%20role.',
+  whatsapp: 'https://wa.me/923430745340?text=Hi%20Naeem%2C%20I%20visited%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project%20or%20role.',
   resumeUrl: '/resume.html',
   availableForWork: true,
   credentials: [
